@@ -11,26 +11,41 @@ const Sidebar = ({open,CloseSidebar}) => {
     {id:"items",to:"/menu",label:"Menu Items",icon:Utensils},
     {id:"cart",to:"/cart",label:`Cart Items ${totalItems}`,icon:ShoppingBag},
     {id:"orders",to:"/orders",label:"Orders",icon:ListOrdered},
-    {id:"logout", logout,label:"logout",icon:LogOut}
   ]
   return ( // controling with css 
     <>
-        <div className={`side-bar-overlay ${open ? "visible":"invisible"}`} onClick={CloseSidebar}/>  
-        <div className={`side-bar ${open ? "translate-x-0" : "translate-x-full md:-translate-x-full "}`}>
-            <div className="side-heading">
-                <img src="/FS1.png" alt="FS" width="25px" height="25px"/>
-                <h1>Sidebar</h1>
-                <button className="button primary" onClick={CloseSidebar}><X size={19}/></button>
+        <div 
+          className={`sidebar-overlay ${open ? "visible":"invisible"}`} 
+          onClick={CloseSidebar}
+          />  
+        <aside className={`sidebar ${open ? "translate-x-0" : "-translate-x-full "}`}>
+            <div className="sidebar-heading">
+              <NavLink
+                to="/dashboard"
+                className="sidebar-brand"
+                onClick={CloseSidebar}
+              >
+                  <img src="/FS1.png" alt="FS" className="sidebar-logo"/>
+                  <strong>FoodStack</strong>
+              </NavLink>
+              <button 
+                type="button"
+                className="sidebar-close" 
+                onClick={CloseSidebar}
+                >
+                  <X size={19}/>
+              </button>
             </div>
-            <nav>
+            <nav className="sidebar-links"
+            >
               {
                 userLinks.map(
-                  ({id,to,label,icon:Icon,logout})=>(
+                  ({id,to,label,icon:Icon})=>(
                     <NavLink 
                     key={id}
                     to={to}
-                    className = {({isActive})=> isActive ?"nav-link active":"nav-link"}
-                    onClick={logout ? ()=>{logout();CloseSidebar();} : CloseSidebar}
+                    className = {({isActive})=>`sidebar-link ${isActive?"sidebar-link-active":""}`}
+                    onClick={CloseSidebar}
                     >
                       <Icon size={19}/>
                       <span>{label}</span>
@@ -39,7 +54,17 @@ const Sidebar = ({open,CloseSidebar}) => {
                 )
               }
             </nav>
-        </div>
+            <div className="sidebar-footer">
+              <button 
+                type="button"
+                className="sidebar-logout"
+                onClick={logout}
+              >
+                <LogOut size={18}/>
+                <span>Logout</span>
+              </button>
+            </div>
+        </aside>
     </>
   )
 }
