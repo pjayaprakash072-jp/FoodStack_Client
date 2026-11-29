@@ -36,7 +36,7 @@ const Navbar = ({ openSidebar }) => {
     <header className="navbar">
       <div className="navbar-body">
           <div className="navbar-start">
-            {!token ? (
+            {token ? (
               <button className="button primary" onClick={openSidebar}>
                 <Menu size={19} />
               </button>
