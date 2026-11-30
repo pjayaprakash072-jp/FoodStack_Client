@@ -40,10 +40,13 @@ const Login = ({openReg}) => {
     }
   }
   return (
-            <form className="form" onSubmit={handleSubmit}>
+            <form className="form-container" onSubmit={handleSubmit}>
+              <div className="form-fields">
+
               <label>
                 Email
                 <input 
+                className="form-input" 
                 type="Email"
                 name="email"
                 placeholder="Email"
@@ -51,29 +54,33 @@ const Login = ({openReg}) => {
                 />
               </label>
               <label>
-                <div className="label-e">
+                <div className="password-label">
                   <h1>Passwod</h1>
                   <p>abc</p>
                 </div>
-                <div className="password-container">
-                <input
-                type={showPassword?"text":"password"}
-                name="password"
-                placeholder="password"
-                onChange={change}
+                <div className="password-field">
+                <input 
+                  className="form-input"
+                  type={showPassword?"text":"password"}
+                  name="password"
+                  placeholder="password"
+                  onChange={change}
                 />
                 <button
                 onClick={()=>setShowPassword(!showPassword)}
-                type="button">
+                type="button"
+                className="password-toggle"
+                >
                   {showPassword ? <EyeOff size={18}/> : <Eye size={18}/>}
                 </button>
                 </div>
               </label>
-          {error && <div className="error">{error}</div>}
-              <button className="button primary submitbtn" type="submit">{busy? "Login...":"Login"}</button>
+          {error && <div className="msg-error">{error}</div>}
+              <button className="primary-btn full-width" type="submit" disabled = {busy}>{busy? "Logging in...":"Login"}</button>
               <p>
                 Don't have Account ? <button className="cursor-pointer" onClick={openReg}>Register</button>
               </p>
+              </div>
             </form>
   )
 }

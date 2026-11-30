@@ -47,7 +47,8 @@ const submit = async (e)=>{
           <form className="form grid-2"  onSubmit={submit}>
             <label>
               Name 
-              <input 
+              <input
+              className="form-input" 
               type="text"
               name="name"
               placeholder="Name"
@@ -56,7 +57,8 @@ const submit = async (e)=>{
             </label>
             <label>
               Email 
-              <input 
+              <input
+              className="form-input" 
               type="email"
               name="email"
               placeholder="Email"
@@ -66,6 +68,7 @@ const submit = async (e)=>{
             <label>
               Password 
               <input
+              className="form-input"
               type="password"
               name="password"
               placeholder="password"
@@ -74,7 +77,8 @@ const submit = async (e)=>{
             </label>
             <label>
               Phone 
-              <input 
+              <input
+              className="form-input" 
               type="tel"
               name="phone"
               placeholder="phone"
