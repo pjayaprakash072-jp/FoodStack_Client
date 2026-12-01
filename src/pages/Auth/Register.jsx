@@ -44,7 +44,7 @@ const submit = async (e)=>{
 }
 
   return (
-          <form className="form grid-2"  onSubmit={submit}>
+          <form className="form-grid"  onSubmit={submit}>
             <label>
               Name 
               <input
@@ -85,16 +85,16 @@ const submit = async (e)=>{
               onChange={update}
               />
             </label>
-            <label className="grid-span-2">
+            <label className="span-2">
               <ReCAPTCHA
               ref = {captahaRef}
               sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
               />
             </label>
-            {error && <div className="error">{error}</div>}
-            <button className="button primary submitbtn grid-span-2" type="submit" disabled={busy} >{busy?"Creating...":"Create Account"}</button>
-            <p className="grid-span-2">
-              Already registered? <button className="cursor-pointer" onClick={openLog}>login</button>
+            {error && <div className="msg-error span-2">{error}</div>}
+            <button className="primary-btn full-width span-2" type="submit" disabled={busy} >{busy?"Creating...":"Create Account"}</button>
+            <p className="auth-footer span-2">
+              Already registered? <button onClick={openLog}>login</button>
             </p>
           </form>
   )

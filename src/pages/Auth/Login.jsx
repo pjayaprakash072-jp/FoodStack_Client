@@ -77,8 +77,8 @@ const Login = ({openReg}) => {
               </label>
           {error && <div className="msg-error">{error}</div>}
               <button className="primary-btn full-width" type="submit" disabled = {busy}>{busy? "Logging in...":"Login"}</button>
-              <p>
-                Don't have Account ? <button className="cursor-pointer" onClick={openReg}>Register</button>
+              <p className="auth-footer">
+                Don't have Account ? <button onClick={openReg}>Register</button>
               </p>
               </div>
             </form>

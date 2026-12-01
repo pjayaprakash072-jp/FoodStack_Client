@@ -37,12 +37,13 @@ const OutletList = ({compact}) => {
     <section className={compact? "":"section"}>
         {
             !compact && (
-                <div className="section-heading">
+                <header className="section-header">
                     <div>
-                        <span className="eyebrow">EXPLORE</span>
-                        <h1>Outlets</h1>
+                        <p className="section-eyebrow">EXPLORE</p>
+                        <h1 className="section-title">Outlets</h1>
+                        <p className="section-description">Explore outlets</p>
                     </div>
-                </div>
+                </header>
             )
         }
         {

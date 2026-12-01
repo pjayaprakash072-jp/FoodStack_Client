@@ -30,12 +30,12 @@ const Menu = () => {
     if(busy) return <Loader label = "Loading Menu"/>
   return (
     <section className="section">
-        <div className="section-heading">
+        <header className="section-header">
             <div>
-                <span className="eyebrow">Menu</span>
-                <h1>Waht would you like ?</h1>
+                <p className="section-eyebrow">Menu</p>
+                <h1 className="section-title">Waht would you like ?</h1>
             </div>
-        </div>
+        </header>
         {
             items.length ?(
                 <div className="menuItem-grid">

@@ -37,20 +37,20 @@ const Dashboard = () => {
           </div>
         </div>
         <div className="hero-art">
-        <UtensilsCrossed size={100}/>
-        <span>🍕</span>
-        <span>🍔</span>
-        <span>🥗</span>
+          <UtensilsCrossed className='art-symbol' size={100}/>
+          <span>🍕</span>
+          <span>🍔</span>
+          <span>🥗</span>
         </div>
       </section>
-      <section className="section">
-        <div className="section-heading">
+      <section className="-">
+        <header className="section-header">
           <div>
-            <span className="eyebrow">Discover</span>
-            <h2>Popular Outlets</h2>
+            <p className="section-eyebrow">Discover</p>
+            <h2 className='section-title'> Popular Outlets</h2>
           </div>
             <Link to="/outlets">View all<ArrowRight/></Link>
-        </div>
+        </header>
         <OutletList compact/>
       </section>
     </div>
