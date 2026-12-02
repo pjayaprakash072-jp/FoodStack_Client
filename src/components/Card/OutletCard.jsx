@@ -3,17 +3,23 @@ import { Link } from "react-router-dom"
 
 const OutletCard = ({outlet}) => {
     const id = outlet._id
-    const image = outlet.image?.url
   return (
-    <Link className="outlet-card" to={`/outlet/${id}`}>
+    <Link className="outlet-container" to={`/outlet/${id}`}>
     {
-        image?(
-            <img src={image} alt={outlet.name || "Outlet"}/>
-        ):(
-            <div className="image-placeholder">🍽️</div>
-        )
+        <div className="outlet-image">
+            {
+                outlet.image?.url ? (
+                <img
+                    src={outlet.image.url}
+                    alt={outlet.name}
+                />
+                ) :(
+                    <span>{(outlet.name || 'O').slice(0,1).toUpperCase()}</span>
+                )
+            }
+        </div>
     }
-    <div className="card-body">
+    <div className="outlet-content">
         <div className="row-between">
             <h3>{outlet.name || "Outlet"}</h3>
             <span className="rating">

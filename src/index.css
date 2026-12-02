@@ -337,3 +337,53 @@ NAVBAR
 .hero-art span:nth-child(4){
   @apply top-35 right-2 md:right-11
 }
+
+
+.outlet-grid{
+  @apply grid grid-cols-1 gap-4
+}
+@media(min-width : 390px){
+  .outlet-grid{
+    @apply grid-cols-2
+  }
+  .hero{
+    @apply grid-cols-2
+  }
+}
+@media(min-width : 760px){
+  .outlet-grid{
+    @apply grid-cols-3
+  }
+}
+@media(min-width : 960px){
+  .outlet-grid{
+    @apply grid-cols-4
+  }
+  .hero{
+    @apply grid-cols-[1.25fr_0.75fr]
+  }
+}
+@media(min-width : 1200px){
+  .outlet-grid{
+    @apply grid-cols-5
+  }
+}
+.outlet-container{
+  @apply flex min-w-0 flex-col 
+  overflow-hidden rounded-xl border border-border dark:border-d-border
+  bg-surface
+  shadow-sm transition-colors hover:shadow-md
+  dark:bg-d-surface
+}
+.outlet-image{
+  @apply flex min-h-44 min-w-44 items-center justify-center
+  bg-background dark:bg-d-background
+}
+.outlet-image img{
+  @apply  object-fill max-h-44 sm:h-full w-full 
+}
+.outlet-image span{
+  @apply flex h-20 w-20 items-center justify-center
+  rounded-full bg-primary/10 text-3xl font-bold
+  text-primary dark:bg-indigo-500/15 dark:text-indigo-400
+}
